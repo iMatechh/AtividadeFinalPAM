@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiApp1.Models"
+             xmlns:data="clr-namespace:MauiApp1.Data"
+             x:Class="MauiApp1.Pages.ConfiguracoesPage"
+             Title="Configurações">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Configurações" Style="{StaticResource PageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Personalize o aplicativo do seu jeito." Style="{StaticResource BodyText}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="14">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource IconBadge}" BackgroundColor="{StaticResource Tertiary}">
+                            <Label Style="{StaticResource IconGlyph}" Text="&#xe51c;" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Modo escuro" Style="{StaticResource CardTitle}" />
+                            <Label Text="Alterna o tema do aplicativo" Style="{StaticResource CardSubtitle}" />
+                        </VerticalStackLayout>
+                        <Switch x:Name="ModoEscuroSwitch" Grid.Column="2" VerticalOptions="Center"
+                                SemanticProperties.Description="Modo escuro" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource IconBadge}" BackgroundColor="{StaticResource Warning}">
+                            <Label Style="{StaticResource IconGlyph}" Text="&#xe7f4;" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Lembrete de treino" Style="{StaticResource CardTitle}" />
+                            <Label Text="Avisar no horário do treino" Style="{StaticResource CardSubtitle}" />
+                        </VerticalStackLayout>
+                        <Switch Grid.Column="2" IsToggled="True" VerticalOptions="Center"
+                                SemanticProperties.Description="Lembrete de treino" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                        <Border Style="{StaticResource IconBadge}" BackgroundColor="{StaticResource Info}">
+                            <Label Style="{StaticResource IconGlyph}" Text="&#xe9e4;" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                            <Label Text="Unidade de peso" Style="{StaticResource CardTitle}" />
+                            <Label Text="Kg ou libras" Style="{StaticResource CardSubtitle}" />
+                        </VerticalStackLayout>
+                        <Picker Grid.Column="2" WidthRequest="120" Title="Unidade" SelectedIndex="0" VerticalOptions="Center">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Quilos (kg)</x:String>
+                                    <x:String>Libras (lb)</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

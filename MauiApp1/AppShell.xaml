@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:pages="clr-namespace:MauiApp1.Pages"
+       x:Class="MauiApp1.AppShell"
+       Title="Treino em Dia"
+       FlyoutBehavior="Flyout">
+
+    <!-- ================= CABEÇALHO DO MENU LATERAL ================= -->
+    <Shell.FlyoutHeader>
+        <Grid HeightRequest="160" Padding="22,0,22,18">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{StaticResource Primary}" Offset="0" />
+                    <GradientStop Color="{StaticResource Tertiary}" Offset="1" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <VerticalStackLayout VerticalOptions="End" Spacing="4">
+                <Border Style="{StaticResource IconBadge}" BackgroundColor="#33FFFFFF" Margin="0,0,0,8">
+                    <Label Style="{StaticResource IconGlyph}" Text="&#xeb43;" />
+                </Border>
+                <Label Text="Treino em Dia" TextColor="White" FontSize="24" FontFamily="OpenSansSemibold" />
+                <Label Text="Sua rotina de academia" TextColor="#FFEDD5" FontSize="12" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- ================= ITEM DO MENU LATERAL (com ícone) ================= -->
+    <Shell.ItemTemplate>
+        <DataTemplate x:DataType="BaseShellItem">
+            <Border StrokeThickness="0" HeightRequest="52" Margin="12,3" BackgroundColor="Transparent">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroupList>
+                        <VisualStateGroup x:Name="CommonStates">
+                            <VisualState x:Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="Transparent" />
+                                </VisualState.Setters>
+                            </VisualState>
+                            <VisualState x:Name="Selected">
+                                <VisualState.Setters>
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Tertiary}}" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateGroupList>
+                </VisualStateManager.VisualStateGroups>
+                <Grid ColumnDefinitions="56,*">
+                    <Image Source="{Binding FlyoutIcon}" WidthRequest="24" HeightRequest="24"
+                           HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{Binding Title}" VerticalOptions="Center"
+                           FontFamily="OpenSansSemibold" FontSize="15" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Shell.ItemTemplate>
+
+    <!-- ===========================================================
+         GRUPO 1 — 3 ShellContent no mesmo FlyoutItem:
+           • aparecem como itens separados no menu lateral
+           • e também como MENU DE RODAPÉ (tab bar com ícones)
+         =========================================================== -->
+    <FlyoutItem Title="Principal" FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent Title="Início" Route="HomePage" ContentTemplate="{DataTemplate pages:HomePage}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe88a;" Size="24" Color="{StaticResource IconAccent}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Metas" Route="MetasPage" ContentTemplate="{DataTemplate pages:MetasPage}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe153;" Size="24" Color="{StaticResource IconAccent}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent Title="Evolução" Route="RelatoriosPage" ContentTemplate="{DataTemplate pages:RelatoriosPage}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe26b;" Size="24" Color="{StaticResource IconAccent}" />
+            </ShellContent.Icon>
+        </ShellContent>
+    </FlyoutItem>
+
+    <!-- GRUPO 2 — Página TAB (TabbedPage com 3 ContentPages: Todos / Concluídos / Planejados) -->
+    <FlyoutItem Title="Treinos">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xeb43;" Size="24" Color="{StaticResource IconAccent}" />
+        </FlyoutItem.Icon>
+        <ShellContent Title="Treinos" Route="TreinosPage" ContentTemplate="{DataTemplate pages:TreinosTabbedPage}" />
+    </FlyoutItem>
+
+    <!-- GRUPO 3 — Outras páginas -->
+    <FlyoutItem Title="Configurações">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe8b8;" Size="24" Color="{StaticResource IconAccent}" />
+        </FlyoutItem.Icon>
+        <ShellContent Title="Configurações" Route="ConfiguracoesPage" ContentTemplate="{DataTemplate pages:ConfiguracoesPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Sobre">
+        <FlyoutItem.Icon>
+            <FontImageSource FontFamily="MaterialIcons" Glyph="&#xe88e;" Size="24" Color="{StaticResource IconAccent}" />
+        </FlyoutItem.Icon>
+        <ShellContent Title="Sobre" Route="SobrePage" ContentTemplate="{DataTemplate pages:SobrePage}" />
+    </FlyoutItem>
+
+    <!-- ================= RODAPÉ DO MENU LATERAL ================= -->
+    <Shell.FlyoutFooter>
+        <Grid Padding="22,14" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnFooterTapped" />
+            </Grid.GestureRecognizers>
+            <Label Text="&#xe887;" FontFamily="MaterialIcons" FontSize="22" VerticalOptions="Center"
+                   TextColor="{StaticResource IconAccent}" />
+            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                <Label Text="Ajuda e informações" Style="{StaticResource CardTitle}" />
+                <Label Text="Versão 1.0 · Projeto .NET MAUI" Style="{StaticResource CardSubtitle}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutFooter>
+
+</Shell>

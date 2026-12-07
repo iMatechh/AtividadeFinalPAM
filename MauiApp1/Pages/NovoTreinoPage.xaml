@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiApp1.Models"
+             xmlns:data="clr-namespace:MauiApp1.Data"
+             x:Class="MauiApp1.Pages.NovoTreinoPage"
+             Title="Novo treino">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="14">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Situação" Style="{StaticResource CardSubtitle}" />
+                        <Picker x:Name="SituacaoPicker" Title="Situação" SelectedIndex="0">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Concluído</x:String>
+                                    <x:String>Planejado</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Nome do treino" Style="{StaticResource CardSubtitle}" />
+                        <Entry x:Name="NomeEntry" Placeholder="Ex.: Peito e tríceps" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Duração (minutos)" Style="{StaticResource CardSubtitle}" />
+                        <Entry x:Name="DuracaoEntry" Placeholder="45" Keyboard="Numeric" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Grupo muscular" Style="{StaticResource CardSubtitle}" />
+                        <Picker x:Name="GrupoPicker" Title="Escolha um grupo" SelectedIndex="0">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Peito</x:String>
+                                    <x:String>Costas</x:String>
+                                    <x:String>Pernas</x:String>
+                                    <x:String>Ombros</x:String>
+                                    <x:String>Braços</x:String>
+                                    <x:String>Cardio</x:String>
+                                    <x:String>Mobilidade</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Data" Style="{StaticResource CardSubtitle}" />
+                        <DatePicker x:Name="DataPicker" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Salvar" Clicked="OnSalvarClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

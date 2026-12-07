@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiApp1.Models"
+             xmlns:data="clr-namespace:MauiApp1.Data"
+             x:Class="MauiApp1.Pages.SobrePage"
+             Title="Sobre">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,24,20,32" Spacing="18">
+
+            <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                <Border Style="{StaticResource IconBadge}" BackgroundColor="{StaticResource Primary}"
+                        WidthRequest="72" HeightRequest="72" HorizontalOptions="Center">
+                    <Label Style="{StaticResource IconGlyph}" Text="&#xeb43;" FontSize="38" />
+                </Border>
+                <Label Text="Treino em Dia" Style="{StaticResource PageTitle}" HorizontalOptions="Center" />
+                <Label x:Name="VersaoLabel" Style="{StaticResource CardSubtitle}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Sobre o projeto" Style="{StaticResource SectionTitle}" />
+                    <Label Style="{StaticResource BodyText}"
+                           Text="Aplicativo de acompanhamento de treinos de academia criado em .NET MAUI para demonstrar navegação com Shell: menu lateral (Flyout), menu de rodapé com ícones, cards clicáveis e uma página com abas." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="O que você encontra aqui" Style="{StaticResource SectionTitle}" />
+                    <Label Style="{StaticResource BodyText}" Text="•  Home com resumo da semana e cards de acesso rápido" />
+                    <Label Style="{StaticResource BodyText}" Text="•  Treinos em abas: todos, concluídos e planejados" />
+                    <Label Style="{StaticResource BodyText}" Text="•  Metas com barras de progresso" />
+                    <Label Style="{StaticResource BodyText}" Text="•  Evolução: minutos por grupo muscular" />
+                    <Label Style="{StaticResource BodyText}" Text="•  Tema claro/escuro nas configurações" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Voltar para o início" Clicked="OnVoltarClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

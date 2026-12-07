@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiApp1.Models"
+             xmlns:data="clr-namespace:MauiApp1.Data"
+             x:Class="MauiApp1.Pages.RelatoriosPage"
+             Title="Evolução">
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="16">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Sua evolução" Style="{StaticResource PageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Veja onde você mais tem treinado." Style="{StaticResource BodyText}" />
+            </VerticalStackLayout>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Tempo total" Style="{StaticResource CardSubtitle}" />
+                        <Label Text="{x:Static data:DadosExemplo.MinutosTexto}" FontFamily="OpenSansSemibold" FontSize="18"
+                               TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Calorias" Style="{StaticResource CardSubtitle}" />
+                        <Label Text="{x:Static data:DadosExemplo.CaloriasTexto}" FontFamily="OpenSansSemibold" FontSize="18"
+                               TextColor="{StaticResource Danger}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Minutos por grupo muscular" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
+
+            <!-- A lista é preenchida no code-behind (agrupamento calculado) -->
+            <VerticalStackLayout x:Name="GruposLayout" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:ResumoGrupo">
+                        <Border Style="{StaticResource Card}">
+                            <VerticalStackLayout Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                    <Label Text="{Binding Nome}" Style="{StaticResource CardTitle}" VerticalOptions="Center" />
+                                    <Label Grid.Column="1" Text="{Binding MinutosTexto}" Style="{StaticResource CardSubtitle}" VerticalOptions="Center" />
+                                    <Label Grid.Column="2" Text="{Binding PercentualTexto}" Style="{StaticResource LinkLabel}" VerticalOptions="Center" />
+                                </Grid>
+                                <ProgressBar Progress="{Binding Percentual}" ProgressColor="{Binding Cor}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

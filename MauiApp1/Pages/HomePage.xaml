@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiApp1.Models"
+             xmlns:data="clr-namespace:MauiApp1.Data"
+             x:Class="MauiApp1.Pages.HomePage"
+             Title="Treino em Dia">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16,20,32" Spacing="22">
+
+            <!-- Saudação -->
+            <VerticalStackLayout Spacing="2">
+                <Label Text="Fala, Carlos!" Style="{StaticResource PageTitle}" SemanticProperties.HeadingLevel="Level1" />
+                <Label Text="Mais um passo rumo ao seu objetivo. Vamos treinar?" Style="{StaticResource BodyText}" />
+            </VerticalStackLayout>
+
+            <!-- Card de resumo da semana (gradiente com as cores da marca) -->
+            <Border StrokeThickness="0" Padding="22" StrokeShape="RoundRectangle 24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="{StaticResource Primary}" Offset="0" />
+                        <GradientStop Color="{StaticResource Tertiary}" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+
+                <VerticalStackLayout Spacing="16">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Treinos desta semana" TextColor="#FFEDD5" FontSize="14" />
+                        <Label Text="{x:Static data:DadosExemplo.SemanaTexto}"
+                               TextColor="White" FontSize="34" FontFamily="OpenSansSemibold" />
+                        <ProgressBar Progress="{x:Static data:DadosExemplo.SemanaProgresso}"
+                                     ProgressColor="White" Margin="0,4,0,0" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Border Grid.Column="0" BackgroundColor="#26FFFFFF" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14" Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="&#xe425;" FontFamily="MaterialIcons" FontSize="16"
+                                           TextColor="#FED7AA" VerticalOptions="Center" />
+                                    <Label Text="Tempo" TextColor="#FFEDD5" FontSize="12" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="{x:Static data:DadosExemplo.MinutosTexto}"
+                                       TextColor="White" FontFamily="OpenSansSemibold" FontSize="16" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1" BackgroundColor="#26FFFFFF" StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14" Padding="12">
+                            <VerticalStackLayout Spacing="2">
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="&#xef55;" FontFamily="MaterialIcons" FontSize="16"
+                                           TextColor="#FED7AA" VerticalOptions="Center" />
+                                    <Label Text="Calorias" TextColor="#FFEDD5" FontSize="12" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label Text="{x:Static data:DadosExemplo.CaloriasTexto}"
+                                       TextColor="White" FontFamily="OpenSansSemibold" FontSize="16" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===== CARDS CLICÁVEIS: cada card abre outra página ===== -->
+            <VerticalStackLayout Spacing="12">
+                <Label Text="Acesso rápido" Style="{StaticResource SectionTitle}" SemanticProperties.HeadingLevel="Level2" />
+
+                <FlexLayout Wrap="Wrap"
+                            JustifyContent="SpaceBetween"
+                            BindableLayout.ItemsSource="{x:Static data:DadosExemplo.Atalhos}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:Atalho">
+                            <Border Style="{StaticResource Card}"
+                                    FlexLayout.Basis="48%"
+                                    Margin="0,0,0,14"
+                                    SemanticProperties.Description="{Binding Titulo}"
+                                    SemanticProperties.Hint="Toque para abrir">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnAtalhoTapped" CommandParameter="{Binding Rota}" />
+                                </Border.GestureRecognizers>
+
+                                <VerticalStackLayout Spacing="12">
+                                    <Border Style="{StaticResource IconBadge}" BackgroundColor="{Binding Cor}">
+                                        <Label Style="{StaticResource IconGlyph}" Text="{Binding Glyph}" />
+                                    </Border>
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Titulo}" Style="{StaticResource CardTitle}" />
+                                        <Label Text="{Binding Descricao}" Style="{StaticResource CardSubtitle}" MaxLines="2" />
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!-- Últimos treinos -->
+            <VerticalStackLayout Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Últimos treinos" Style="{StaticResource SectionTitle}"
+                           SemanticProperties.HeadingLevel="Level2" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="Ver todas" Style="{StaticResource LinkLabel}" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnAtalhoTapped" CommandParameter="//TreinosPage" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{x:Static data:DadosExemplo.Recentes}"
+                                     BindableLayout.ItemTemplate="{StaticResource TreinoTemplate}" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
